@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>排程結果</title>
+</head>
+<body>
+<h1>📅 排程結果</h1>
+
+{% for day, tasks in schedule.items() %}
+<h3>{{ day }}</h3>
+<ul>
+    {% for t in tasks %}
+    <li>{{ t.subject }} - {{ t.hours }} 小時</li>
+    {% endfor %}
+</ul>
+{% endfor %}
+
+<a href="/dashboard">前往今日儀表板</a>
+</body>
+</html>

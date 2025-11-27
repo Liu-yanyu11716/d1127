@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>讀書計畫自動排程器</title>
+</head>
+<body>
+<h1>📚 讀書計畫設定</h1>
+
+<h2>新增科目</h2>
+<form method="POST" action="/add_subject">
+    科目名稱：<input type="text" name="name"><br>
+    考試日期：<input type="date" name="exam_date"><br>
+    需讀時數：<input type="number" step="0.1" name="hours"><br>
+    <button type="submit">加入科目</button>
+</form>
+
+<ul>
+{% for s in subjects %}
+<li>{{ s.name }} - 考試 {{ s.exam_date }} - {{ s.hours }} 小時</li>
+{% endfor %}
+</ul>
+
+<h2>每日可讀書時間</h2>
+<form method="POST" action="/set_daily_hours">
+    平日：<input type="number" step="0.1" name="weekday" value="{{ daily_hours.weekday }}"> 小時<br>
+    假日：<input type="number" step="0.1" name="weekend" value="{{ daily_hours.weekend }}"> 小時<br>
+    <button type="submit">更新</button>
+</form>
+
+<a href="/generate">📅 產生讀書計畫</a>
+
+</body>
+</html>
